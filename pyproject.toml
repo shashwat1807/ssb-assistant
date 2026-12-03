@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssb-current-affairs-assistant"
+version = "0.1.0"
+description = "Personal SPELIT-D current affairs assistant with a custom agent harness"
+requires-python = ">=3.11"
+dependencies = [
+  "anthropic>=0.40.0",
+  "python-dotenv>=1.0.1",
+  "feedparser>=6.0.11",
+  "streamlit>=1.40.0",
+  "pandas>=2.2.0",
+  "pydantic>=2.9.0",
+  "pytesseract>=0.3.13",
+  "pdf2image>=1.17.0",
+  "Pillow>=10.4.0",
+  "numpy>=2.0.0",
+  "scikit-learn>=1.5.0",
+]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=3.0.0"]
+dev = ["pytest>=8.3.0", "ruff>=0.6.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.setuptools.packages.find]
+where = ["src"]
